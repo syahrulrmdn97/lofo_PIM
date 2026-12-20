@@ -26,15 +26,15 @@ article:nth-child(odd){border-right:1px solid var(--line)}article:nth-child(-n+2
 #stats article svg{width:34px;height:34px;padding:7px;border:1px solid var(--line);background:var(--bg);color:var(--blue);border-radius:50%;margin:0;box-shadow:0 2px 4px #2221}
 b{font-weight:600;letter-spacing:-1px;font-size:29px}h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.3px}
 #heat{margin:20px 0 0;display:grid;grid-template-columns:34px repeat(12,1fr);gap:4px;align-items:center}
-#heat span,.axis{font-size:12px;color:var(--muted)}#heat i{height:24px;border-radius:4px;cursor:help}#heat i:hover{outline:2px solid var(--blue)}
+#heat span,#heat i{height:24px;border-radius:4px;cursor:help}#heat i:hover{outline:2px solid var(--blue)}
 .legend{grid-column:1/-1;display:flex;gap:5px;align-items:center;justify-content:flex-end;margin-top:12px}#heat .legend i{width:22px;height:9px}
-#trend{margin:20px 0 12px;position:relative}#trend svg{width:100%;height:220px;stroke:none;display:block;overflow:visible}
-.axis{display:flex;justify-content:space-between;padding-left:28px}.ring{width:150px;aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center}.ring div{width:79%;height:79%;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center}
+
+.ring{width:150px;aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center}.ring div{width:79%;height:79%;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center}
 #split button{width:100%;justify-content:start;padding:7px 0;font-weight:500;border:none;text-align:left}#split i{width:10px;height:10px;border-radius:3px}#split em{margin-left:auto;font-style:normal}
 td,th{border-color:var(--line)}th,th:first-child{background:var(--soft);position:sticky;top:0;z-index:2}th:first-child{z-index:3}.scroll{max-height:calc(100dvh - 310px);min-height:220px;overflow:auto;overscroll-behavior:contain}.filters{padding:14px}.panel{margin-top:10px;overflow:hidden}#menu,#veil{display:none}
 @media(max-width:1130px){body{padding-left:195px}aside{width:195px}.card{padding:16px}.top,.bottom{gap:12px}.top{grid-template-columns:42% 1fr}article{padding:9px}#heat{gap:3px}}
 @media(max-width:990px){body{padding:0}aside{transform:translateX(-105%);width:225px}.open aside{transform:none}.open #veil{display:block;position:fixed;inset:0;background:#10264255;z-index:8}#menu{display:flex}}
-@media(max-width:740px){.top,.bottom{grid-template-columns:1fr;margin-bottom:12px}header{flex-wrap:wrap;height:auto;padding:10px 3%;gap:8px}header .search{order:4;flex-basis:100%;max-width:none}h1{font-size:18px}#add{font-size:13px;padding:10px}#stats article{flex-direction:row;justify-content:start;align-items:center;padding:12px 6px}#stats{padding:6px}b{font-size:23px}#heat span{font-size:11px}#heat i{height:20px}#trend svg{height:165px}.scroll{max-height:60dvh}.filters{padding:9px}#hint{font-size:13px}.card{padding:14px}#tableView th:first-child{position:sticky;left:auto}#tableView td:first-child{position:static}#period{padding:8px}.brand{min-height:62px}}
+@media(max-width:740px){.top,.bottom{grid-template-columns:1fr;margin-bottom:12px}header{flex-wrap:wrap;height:auto;padding:10px 3%;gap:8px}header .search{order:4;flex-basis:100%;max-width:none}h1{font-size:18px}#add{font-size:13px;padding:10px}#stats article{flex-direction:row;justify-content:start;align-items:center;padding:12px 6px}#stats{padding:6px}b{font-size:23px}#heat span{font-size:11px}#heat i{height:20px}.scroll{max-height:60dvh}.filters{padding:9px}#hint{font-size:13px}.card{padding:14px}#tableView th:first-child{position:sticky;left:auto}#tableView td:first-child{position:static}#period{padding:8px}.brand{min-height:62px}}
 #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:14px 22px;color:white;background:#152b53;z-index:12;border-radius:12px;box-shadow:0 3px 14px #0002;min-width:260px;text-align:center;font-size:14px}
 summary{color:var(--blue);font-size:14px;cursor:pointer;padding:12px 0}details{margin-top:15px;border-block:1px solid var(--line)}#form>.flex:last-child{position:sticky;bottom:-26px;padding:12px 0;background:var(--bg)}#form input,#form textarea,#form select{font-size:16px;padding:9px}#dlg{width:min(540px,96%)}#storage{font-size:13px}
 @media(max-width:480px){#dlg{padding:16px}#form>.flex:last-child{bottom:-16px}#form .flex{gap:6px}#form input{padding:8px 5px}#form h2{font-size:20px}}
@@ -62,7 +62,7 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 #stats article:hover{border-color:var(--accent)}#stats article small{grid-column:1/3;font-weight:500;color:var(--muted);font-size:14px}
 #stats article svg{grid-column:3;grid-row:1/3;color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,var(--bg));border:none;border-radius:12px;box-shadow:none;width:41px;height:41px;padding:10px}
 #stats b{font-size:31px;margin:0}#stats .pct{color:color-mix(in srgb,var(--accent) 80%,var(--text));justify-self:start;font-size:12px;padding:4px 7px;border-radius:16px;background:color-mix(in srgb,var(--accent) 12%,var(--bg));font-weight:600}
-.bottom{grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr);gap:16px;margin-bottom:16px}.card{padding:19px 21px}h3{font-weight:650;font-size:17px}#period{padding:8px 10px}#trend{margin:10px 0 8px}#trend svg{height:180px}#split{margin-top:13px}#split button{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0 0 3px;padding:7px 0;border-radius:5px}#split em{font-weight:600;font-variant-numeric:tabular-nums}#split button span{height:6px;grid-column:1/-1;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border-radius:20px;overflow:hidden}#split button span i{display:block;background:var(--accent);border-radius:20px;height:100%}
+.bottom{grid-template-columns:minmax(0,1.7fr) minmax(305px,1fr);gap:16px;margin-bottom:16px}.card{padding:19px 21px}h3{font-weight:650;font-size:17px}#period{padding:8px 10px}#split{margin-top:13px}#split button{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0 0 3px;padding:7px 0;border-radius:5px}#split em{font-weight:600;font-variant-numeric:tabular-nums}#split button span{height:6px;grid-column:1/-1;background:color-mix(in srgb,var(--accent) 12%,var(--bg));border-radius:20px;overflow:hidden}#split button span i{display:block;background:var(--accent);border-radius:20px;height:100%}
 #recent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}#recent button{display:flex;flex-direction:column;align-items:start;gap:8px;text-align:left;min-width:0;background:var(--soft);padding:14px;border:1px solid var(--line);border-radius:13px}#recent button:hover{border-color:var(--blue)}#recent small{font-weight:400;font-size:13px;line-height:1.4}#recent strong{font-size:15px;letter-spacing:-.1px;line-height:1.4;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#recent .wait,#recent .done{font-size:12px;padding:5px 8px;margin-top:auto}
 #heat i{height:18px}#heat{margin-top:16px;gap:3px;grid-template-columns:31px repeat(12,1fr)}#heat span{font-size:11px}#heat .legend i{height:7px}#recent .pic{width:42px;height:42px;padding:9px}#recent button small:first-of-type{font-variant-numeric:tabular-nums}#side{gap:5px}#side button#theme{background:var(--soft);border:1px solid var(--line)}
 @media(max-width:1190px){#stats article{padding:14px 12px;gap:5px}#stats article svg{width:32px;height:32px;padding:7px}.bottom{grid-template-columns:minmax(0,1.5fr) minmax(284px,1fr)}#recent button{padding:9px}#stats b{font-size:27px}.card{padding:16px}#dashboard #stats{gap:10px}#recent{gap:7px}}
@@ -117,6 +117,43 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 .mobilePim{display:none}
 @media(min-width:390px) and (max-width:990px){.mobilePim{display:block}}
 @media(min-width:390px) and (max-width:480px){header h1{font-size:16px}}
+/* Daily chart: scale the columns only. Labels use ordinary HTML type. */
+.daily{min-width:0;container-type:inline-size}
+.daily #period{font-size:13px;border-radius:9px;background:var(--soft);padding:8px}
+#trend{margin:8px 0 14px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.plotKey,.peakKey,.dayKey{display:flex;align-items:center;gap:7px}
+.plotKey{justify-content:space-between;min-height:26px;margin-bottom:18px}
+.peakKey,.dayKey{white-space:nowrap;font-weight:550}
+.peakKey{color:#077855;background:#e4f8f0;padding:5px 9px;border-radius:7px}
+.dark .peakKey{background:#113d34;color:#78edc1}
+.peakKey:before,.dayKey:before{content:'';width:8px;height:8px;background:#0ab280;border-radius:3px}
+.dayKey:before{background:#4383fc}
+.plot{position:relative;margin-left:34px;height:158px;display:flex;align-items:stretch}
+.rule{position:absolute;left:0;right:0;height:1px;background:var(--line);pointer-events:none}
+.rule span{position:absolute;right:calc(100% + 9px);transform:translateY(-50%);line-height:1}
+.plot .dayBar{position:relative;flex:1 1 0%;min-width:0;width:0;margin:0;padding:0;border:0;border-radius:3px;display:flex;align-items:end;justify-content:center;background:none;cursor:crosshair}
+.dayBar em{display:block;width:66%;max-width:38px;background:linear-gradient(#4182fa,#9dc5ff);border-radius:5px 5px 1px 1px;transform-origin:bottom}
+.dayBar.high em{background:linear-gradient(#08a878,#59d6b1)}
+.dayBar:is(:hover,:focus-visible){background:var(--tint)}
+.dayBar:is(:hover,:focus-visible) em{filter:saturate(145%);scale:1.08 1}
+.dayBar span{position:absolute;top:calc(100% + 10px);line-height:1.25;color:var(--muted);font-size:12px;font-weight:450;white-space:nowrap}
+.dayBar:first-of-type span{left:0}.dayBar:last-of-type span{right:0}
+#trend{padding-bottom:28px}
+.daily #range,.daily #view{font-size:13px}
+.daily #view{padding:6px 0;color:var(--blue);white-space:nowrap}
+.daily>.flex:last-child{border-top:1px solid var(--line);padding-top:9px}
+@media(prefers-reduced-motion:no-preference){
+ .dayBar em{animation:growBar .4s cubic-bezier(.2,.78,.24,1);transition:scale .16s,filter .16s}
+ @keyframes growBar{from{transform:scaleY(.05)}}
+}
+@container(max-width:370px){
+ .daily h3{font-size:15px}.daily #period{font-size:12px;padding:6px 3px}
+ .daily>.flex{gap:5px}.daily #range,.daily #view{font-size:12px}
+ .plot{margin-left:27px;height:140px}
+ .plotKey,.dayBar span,.rule span{font-size:11px}
+ .peakKey{padding:5px 6px}.dayBar em{border-radius:3px 3px 0 0}
+ .dayBar .skipSmall{display:none}
+}
 </style>
 <aside id=side><div class=brand><img src="pim.webp" alt="Pondok Indah" width="60" height="52"><div>PIM<span>Lost &amp; Found</span></div></div>
 <button id=home class=active><i data-i=home></i>Dashboard</button>
@@ -141,7 +178,7 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
  </div>
 </div>
 
-<div class=bottom><div class=card><div class=flex><h3 class=grow>Tren barang temuan</h3><select id=period aria-label="Rentang grafik"><option value=30>30 hari</option><option value=14>14 hari</option><option value=7>7 hari</option></select></div><div id=trend></div><div class=flex><small class=grow id=range></small><button class=plain id=view>Lihat daftar →</button></div></div><div class=card><h3>Kategori terbanyak</h3><div id=split></div></div></div><div class=bottom><div class=card><div class=flex><h3 class=grow>Barang terbaru</h3><button class=plain id=all>Lihat semua →</button></div><div id=recent></div></div><div class=card><h3>Waktu penemuan</h3><div id=heat></div></div></div></div>
+<div class=bottom><div class="card daily"><div class=flex><h3 class=grow>Tren barang temuan</h3><select id=period aria-label="Rentang grafik"><option value=30>30 hari</option><option value=14>14 hari</option><option value=7>7 hari</option></select></div><div id=trend></div><div class=flex><small class=grow id=range></small><button class=plain id=view>Lihat daftar →</button></div></div><div class=card><h3>Kategori terbanyak</h3><div id=split></div></div></div><div class=bottom><div class=card><div class=flex><h3 class=grow>Barang terbaru</h3><button class=plain id=all>Lihat semua →</button></div><div id=recent></div></div><div class=card><h3>Waktu penemuan</h3><div id=heat></div></div></div></div>
 <div id=tableView hidden><div class=flex><small id=count class=grow></small><button id=clear class=plain>Hapus pencarian</button><button id=colSwitch aria-pressed=false>Kolom tambahan</button></div><p id=colInfo hidden>Untuk melihat data lengkap, buka <button id=linkSheet>Sinkronisasi</button> dan hubungkan Google Sheets. Data pribadi disembunyikan di salinan publik.</p>
 <div class=panel><div class="row filters"><input type=month id=month aria-label=Bulan><select id=categoryFilter aria-label=Kategori></select><select id=gate aria-label=Pintu></select><select id=statusFilter aria-label=Status><option value="">Semua status</option><option>Disimpan</option><option>Dikembalikan</option><option>Perlu cek</option></select><button id=checks hidden>Cek data</button><button class=plain id=reset title="Reset filter" aria-label="Reset filter"><i data-i=reset></i></button></div>
 <div class=scroll><table><thead><tr><th id=itemTitle>Barang temuan<th>Nomor form<th>Pintu<th>Tanggal ditemukan<th>Waktu<th>Status<th>No.<th>Lokasi Ditemukan<th>Penemu Barang<th>Petugas / Customer Service Penerima Barang<th>Keterangan klaim<th>Kontak Jika Barang Sudah di Klaim<th>Foto<th>Tindakan</tr></thead><tbody id=rows></tbody></table></div></div></div><p id=local>Data tersimpan di browser ini. Ekspor secara berkala untuk cadangan.</p></main>
@@ -571,8 +608,23 @@ $('period').options[0].textContent=source||connected()?'Bulan ini':'30 hari';let
 if (source||connected())n=Math.min(n,Math.max(2,new Date(last).getUTCDate()));
 let keys=Array.from({length:n},(_,i)=>new Date(last-(n-1-i)*86400000).toISOString().slice(0,10)),values=keys.map(k=>dates[k]||0),max=Math.ceil(Math.max(1,...values)/4)*4
 const label=k=>new Date(k).toLocaleDateString('id-ID',{day:'numeric',month:'short',timeZone:'UTC'})
-let x=i=>35+550*i/(n-1),y=v=>202-v/max*192,points=values.map((v,i)=>x(i)+','+y(v)).join(' ')
-$('trend').innerHTML='<svg viewBox="0 0 600 215" preserveAspectRatio="none" role="img" aria-label="Tren jumlah temuan per hari"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#2975ed" stop-opacity=".28"/><stop offset="1" stop-color="#2975ed" stop-opacity=".01"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>'<path d="M35 '+y(i*max/4)+'H585" stroke="var(--line)" stroke-dasharray="5 5"/><text x="1" y="'+(y(i*max/4)+4)+'" font-size="14" fill="var(--muted)">'+i*max/4+'</text>').join('')+'<polygon fill="url(#fill)" points="35,202 '+points+' 585,202"/><polyline fill="none" points="'+points+'" stroke="var(--blue)" stroke-width="2.5"/>'+values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="var(--blue)"/><rect x="'+(x(i)-275/(n-1))+'" y="0" width="'+550/(n-1)+'" height="210" fill="transparent"><title>'+label(keys[i])+' · '+v+' barang</title></rect>').join('')+'</svg><div class=axis>'+[0,.33,.67,1].map(z=>'<span>'+label(keys[Math.round(z*(n-1))])+'</span>').join('')+'</div>'
+const high=Math.max(...values),best=values.indexOf(high)
+const ticks=new Set(Array.from({length:Math.min(n,5)},(_,i)=>Math.round(i*(n-1)/(Math.min(n,5)-1))))
+const summary=high?'Puncak · '+label(keys[best])+' · '+high:'Belum ada temuan'
+const rules=[0,1,2,3,4].map(i=>'<div class="rule" aria-hidden="true" style="bottom:'+25*i+'%"><span>'+i*max/4+'</span></div>').join('')
+const bars=values.map((v,i)=>{
+ const date=label(keys[i]),info=date+' · '+v+' barang'
+ const compact=i>0&&i<n-1&&i!==Math.round((n-1)/2)
+ return '<button type="button" class="dayBar'+(v===high&&high?' high':'')+'" aria-label="'+info+'"><em style="height:'+v/max*100+'%"></em>'+(ticks.has(i)?'<span class="'+(compact?'skipSmall':'')+'">'+date+'</span>':'')+'</button>'
+}).join('')
+$('trend').innerHTML='<div class="plotKey"><span class="dayKey">Temuan harian</span><span class="peakKey">'+summary+'</span></div><div class="plot" role="group" aria-label="Jumlah temuan per hari">'+rules+bars+'</div>'
+const readout=$('trend').querySelector('.dayKey')
+for(const bar of $('trend').querySelectorAll('.dayBar')){
+ const show=()=>readout.textContent=bar.getAttribute('aria-label')
+ const resetLabel=()=>readout.textContent='Temuan harian'
+ bar.onpointerenter=bar.onfocus=bar.onclick=show
+ bar.onpointerleave=bar.onblur=resetLabel
+}
 $('range').textContent=values.reduce((a,b)=>a+b,0)+' temuan dalam '+n+' hari'
 let ranked=counts.map((v,i)=>[i,v]).filter(t=>t[1]).sort((a,b)=>b[1]-a[1]).slice(0,5),colors=['#3266ef','#15afe3','#9051e6','#f79735','#17b789']
 $('split').innerHTML=ranked.map(([i,v],j)=>'<button data-kind="'+i+'" style="--accent:'+colors[j]+'">'+esc(types[i][0])+'<em>'+v+'</em><span><i style="width:'+v*100/ranked[0][1]+'%"></i></span></button>').join('')||'<p>Belum ada kategori.</p>'
