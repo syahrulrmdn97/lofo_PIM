@@ -72,6 +72,36 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 @media(max-width:990px){#mobileSync:not([hidden]){display:block;color:var(--blue);font-size:13px;margin-bottom:8px}#form>.flex:last-child{border-top:1px solid var(--line)}}
 #recent button{position:relative}#recent .thumb{position:absolute;top:12px;right:10px;width:44px;height:44px;object-fit:cover;border-radius:9px}
 @media(max-width:740px){#recent .thumb{position:static;grid-row:1/3}#recent .thumb+.pic{display:none}}
+.atlas{margin-bottom:16px;min-width:0}
+.mapHead,.turns,.geoGrid,.rank,.pin{display:flex;align-items:center}
+.mapHead{justify-content:space-between;margin-bottom:12px}
+.turns{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.turns button{border:none;border-radius:0;width:40px;height:35px;font-size:21px;padding:0}
+#turnHome{font-size:13px;border-inline:1px solid var(--line);width:52px}
+.geoGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(245px,1fr);gap:22px}
+#viewport{position:relative;background:#e4e8ef;overflow:hidden;border-radius:12px;isolation:isolate;min-height:320px;align-self:stretch}
+#drawing{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(var(--turn,0deg));aspect-ratio:1585/992}
+#drawing img{display:block;width:100%;height:100%;max-width:none}
+#pins .pin{position:absolute;transform:translate(-50%,-50%) rotate(calc(-1 * var(--turn,0deg)));background:var(--tone);color:white;border:2px solid white;border-radius:22px;font-weight:700;font-size:12px;padding:5px 8px;gap:5px;white-space:nowrap;box-shadow:0 3px 9px #14234745}
+.pin b{background:#ffffff30;border-radius:10px;padding:2px 5px;font-size:11px}
+.pin:hover,.pin:focus-visible{outline:4px solid #ffffff95;z-index:1}
+.ranking{min-width:0}.ranking h3{font-size:16px}
+#mapAll{font-size:13px;color:var(--blue);padding:6px 0 6px 8px}
+#gateBars{max-height:340px;overflow:auto;margin:8px 0}
+#gateBars .rank{width:100%;font-size:14px;border:0;gap:10px;padding:10px 5px;justify-content:space-between}
+.rank span{width:98px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank b{width:40px;text-align:right}
+.rank em{height:7px;flex:1;background:var(--line);border-radius:9px;overflow:hidden}
+.rank u{display:block;background:var(--tone);height:100%;border-radius:9px}
+.ranking small{display:block;font-size:12px;line-height:1.5}
+@media(max-width:1020px){.geoGrid{grid-template-columns:1fr;gap:14px}#viewport{min-height:0;aspect-ratio:1585/992;width:100%}#viewport.vertical{aspect-ratio:992/1585;max-height:68vh}#gateBars{max-height:250px}}
+@media(max-width:740px){.atlas{padding:12px}#pins .pin{font-size:11px;min-width:26px;height:26px;justify-content:center;padding:2px 5px}#pins .pin b{display:none}.mapHead h3{font-size:16px}}
+.atlas .rank b{font-size:14px;letter-spacing:0;line-height:18px;margin:0}
+#pins .pin b{line-height:15px;letter-spacing:0;margin:0}
+#pins .pin.compact{padding:3px 5px;min-width:26px;justify-content:center;font-size:11px}
+#gateBars{max-height:350px}
+@media(max-width:1020px){#viewport.vertical{max-height:72vh}}
+@media(min-width:1021px){#viewport{width:100%;aspect-ratio:1585/992}#viewport.vertical{min-height:460px}}
 </style>
 <aside id=side><div class=brand><i data-i=box></i>Temu<span>Lost &amp; Found</span></div>
 <button id=home class=active><i data-i=home></i>Dashboard</button>
@@ -85,9 +115,20 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 <button id=exporter><i data-i=down></i>Ekspor Excel</button>
 <div class=grow></div><small>TAMPILAN</small><button id=theme><i data-i=moon></i>Mode gelap</button></aside>
 <div id=veil></div>
-<header><button class=plain id=menu aria-label=Menu><i data-i=list></i></button><h1 id=heading>Dashboard</h1><div class=search><i data-i=search></i><input type=search id=q placeholder="Cari barang atau nomor form" aria-label=Pencarian></div><button class=primary id=add><i data-i=plus></i>Tambah barang</button></header>
+<header><button class=plain id=menu aria-label=Menu><i data-i=list></i></button><h1 id=heading>Dashboard</h1><div class=search><i data-i=search></i><input type=search id=q placeholder="Cari barang, pintu, nama, atau teks lain…" aria-label=Pencarian></div><button class=primary id=add><i data-i=plus></i>Tambah barang</button></header>
 <main><button class=plain id=mobileSync hidden></button><p id=hint></p>
-<div id=dashboard><section id=stats></section>
+<div id=dashboard><section id=stats></section><div class="card atlas">
+ <div class="mapHead"><h3>Peta temuan</h3><div class="turns">
+ <button id="turnLeft" aria-label="Putar 90° ke kiri">↶</button>
+ <button id="turnHome" title="Kembali ke posisi awal" aria-label="Posisi awal"><span id="angle" aria-live="polite">0°</span></button>
+ <button id="turnRight" aria-label="Putar 90° ke kanan">↷</button></div></div>
+ <div class="geoGrid">
+  <div id="viewport"><div id="drawing"><img src="kawasan.webp" width="1585" height="992" alt="Peta isometrik kawasan Pondok Indah Mall" draggable="false"><div id="pins"></div></div></div>
+  <div class="ranking"><div class="flex"><h3 class="grow">Temuan per lokasi</h3><button id="mapAll" class="plain">Semua →</button></div>
+  <div id="gateBars"></div><small>Pilih titik atau nama lokasi untuk melihat daftar barang.</small></div>
+ </div>
+</div>
+
 <div class=bottom><div class=card><div class=flex><h3 class=grow>Tren barang temuan</h3><select id=period aria-label="Rentang grafik"><option value=30>30 hari</option><option value=14>14 hari</option><option value=7>7 hari</option></select></div><div id=trend></div><div class=flex><small class=grow id=range></small><button class=plain id=view>Lihat daftar →</button></div></div><div class=card><h3>Kategori terbanyak</h3><div id=split></div></div></div><div class=bottom><div class=card><div class=flex><h3 class=grow>Barang terbaru</h3><button class=plain id=all>Lihat semua →</button></div><div id=recent></div></div><div class=card><h3>Waktu penemuan</h3><div id=heat></div></div></div></div>
 <div id=tableView hidden><div class=flex><small id=count class=grow></small><button id=clear class=plain>Hapus pencarian</button><button id=colSwitch aria-pressed=false>Kolom tambahan</button></div><p id=colInfo hidden>Untuk melihat data lengkap, buka <button id=linkSheet>Sinkronisasi</button> dan hubungkan Google Sheets. Data pribadi disembunyikan di salinan publik.</p>
 <div class=panel><div class="row filters"><input type=month id=month aria-label=Bulan><select id=categoryFilter aria-label=Kategori></select><select id=gate aria-label=Pintu></select><select id=statusFilter aria-label=Status><option value="">Semua status</option><option>Disimpan</option><option>Dikembalikan</option><option>Perlu cek</option></select><button id=checks hidden>Cek data</button><button class=plain id=reset title="Reset filter" aria-label="Reset filter"><i data-i=reset></i></button></div>
@@ -201,10 +242,11 @@ function reset(){excluded=[];review=false;for(let id of ['categoryFilter','month
 $('checks').onclick=()=>{review=!review;render()}
 function render(){
 $('checks').setAttribute('aria-pressed',String(review))
-let g=$('gate').value,locations=[...new Set(data.map(r=>r.location))].sort(),opts=locations.map(l=>'<option>'+esc(l)+'</option>').join('')
+let g=$('gate').value,locations=[...new Set(data.map(r=>gateName(r.location)))].sort(),opts=locations.map(l=>'<option>'+esc(l)+'</option>').join('')
 $('gate').innerHTML='<option value="">Semua pintu</option>'+opts;$('places').innerHTML=opts;if(locations.includes(g))$('gate').value=g
 
-shown=data.filter(r=>!excluded.includes(category(r))&&(!$('categoryFilter').value||types[category(r)][0]===$('categoryFilter').value)&&(!review||r.notes||r.state==='Perlu cek')&&r.date.startsWith($('month').value)&&(!$('gate').value||r.location===$('gate').value)&&(!$('statusFilter').value||r.state===$('statusFilter').value)&&[r.item,r.num,r.location,r.place,types[category(r)][0]].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase())).sort((a,b)=>newest(a,b))
+const terms=normalizeText($('q').value).replace(/\b(pintu|pim) *([0-9]+)\b/g,'$1_$2').split(' ').filter(Boolean)
+shown=data.filter(r=>!excluded.includes(category(r))&&(!$('categoryFilter').value||types[category(r)][0]===$('categoryFilter').value)&&(!review||r.notes||r.state==='Perlu cek')&&r.date.startsWith($('month').value)&&(!$('gate').value||gateName(r.location)===$('gate').value)&&(!$('statusFilter').value||r.state===$('statusFilter').value)&&matches(r,terms)).sort((a,b)=>newest(a,b))
 let total=shown.length,back=shown.filter(r=>r.state===(source?'Diklaim':'Dikembalikan')).length
 let check=shown.filter(r=>r.state==='Perlu cek').length
 $('stats').innerHTML=['Total barang','Belum diklaim','Diklaim',source||connected()?'Perlu cek':'Pintu aktif'].map((label,i)=>{
@@ -397,7 +439,83 @@ function detail(r){let c=cells(r);$('values').innerHTML=(source?publicCols:heade
 $('hide').onclick=()=>$('summary').close()
 $('exporter').onclick=()=>excel([headers,...shown.map(cells)].map(row=>source?publicCols.map(j=>row[j]):row),key())
 let thumbnails=[]
+const landmarks=[
+ ['Pintu 1',814,406,'#1863df','1'],['Pintu 3',952,570,'#8244cd','3'],
+ ['Pintu 5',689,599,'#007e79','5'],['Pintu 8',478,306,'#be4b14','8'],
+ ['PIM 5',841,88,'#3049b9','PIM 5'],['Street Gallery',1274,911,'#bf3470','SG']
+]
+const normalizeText=v=>String(v??'').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+function gateName(v){
+ const k=normalizeText(v).replaceAll(' ','')
+ if(!k)return 'Tanpa pintu'
+ if(['sg','streetgallery','streetgalery'].includes(k))return 'Street Gallery'
+ return landmarks.find(([label])=>normalizeText(label).replaceAll(' ','')===k)?.[0]||v.trim()
+}
+function matches(r,terms){
+ if(!terms.length)return true
+ const gate=gateName(r.location)
+ const content=normalizeText([...cells(r).slice(0,14),r.date,fmt(r,'full'),r.time,r.location,gate,gate==='Street Gallery'?'SG':'',r.cat,r.contact?.replace?.(/\D/g,'')].join(' '))
+ return terms.every(term=>term.includes('_')?(' '+content+' ').includes(' '+term.replace('_',' ')+' '):content.includes(term))
+}
+let angle=0
+function fitMap(){
+ const box=$('viewport'),side=angle%180!==0
+ box.classList.toggle('vertical',side)
+ const w=side?box.clientHeight:box.clientWidth,h=side?box.clientWidth:box.clientHeight
+ const width=Math.min(w,h*1585/992)
+ $('drawing').style.width=width+'px'
+ $('drawing').style.setProperty('--turn',angle+'deg')
+ $('angle').textContent=angle+'°'
+ for(const pin of $('pins').children){
+  pin.classList.toggle('compact',width<570)
+  pin.firstChild.textContent=width<570?pin.dataset.short:pin.dataset.name
+  pin.lastChild.hidden=width<570
+ }
+}
+new ResizeObserver(fitMap).observe($('viewport'))
+$('turnLeft').onclick=()=>{angle=(angle+270)%360;fitMap()}
+$('turnRight').onclick=()=>{angle=(angle+90)%360;fitMap()}
+$('turnHome').onclick=()=>{angle=0;fitMap()}
+$('mapAll').onclick=()=>$('list').click()
+function mapStats(){
+ const counts=new Map(landmarks.map(([name])=>[name,0]))
+ for(const row of data){const name=gateName(row.location);counts.set(name,(counts.get(name)||0)+1)}
+ const sorted=[...counts].sort((a,b)=>b[1]-a[1])
+ $('pins').replaceChildren()
+ $('gateBars').replaceChildren()
+ for(const [name,n] of sorted){
+  const loc=landmarks.find(a=>a[0]===name)
+  const make=cls=>{
+   const btn=document.createElement('button')
+   btn.className=cls
+   btn.style.setProperty('--tone',loc?.[3]||'#64748b')
+   btn.title=name+' · '+n+' barang'
+   btn.setAttribute('aria-label',btn.title)
+   btn.onclick=()=>{reset();$('gate').value=name;go('list');render()}
+   return btn
+  }
+  if(loc){
+   const pin=make('pin')
+   pin.style.left=loc[1]/1585*100+'%'
+   pin.style.top=loc[2]/992*100+'%'
+   pin.dataset.name=name
+   pin.dataset.short=loc[4]
+   pin.append(name,document.createElement('b'))
+   pin.lastChild.textContent=n
+   pin.disabled=!n
+   $('pins').append(pin)
+  }
+  if(n){
+   const bar=make('rank')
+   bar.innerHTML='<span>'+esc(name)+'</span><em><u style="width:'+100*n/sorted[0][1]+'%"></u></em><b>'+n+'</b>'
+   $('gateBars').append(bar)
+  }
+ }
+ fitMap()
+}
+
 function graphs(){
+mapStats()
 thumbnails.forEach(src=>URL.revokeObjectURL(src));thumbnails=[]
 
 const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],grid=days.map(()=>Array(12).fill(0)),dates={},counts=types.map(()=>0)
