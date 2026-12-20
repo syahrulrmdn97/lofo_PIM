@@ -609,6 +609,17 @@ $('q').oninput=()=>{if(!$('dashboard').hidden)go('list');render()}
 $('categoryFilter').oninput=()=>{excluded=[];render()}
 
 $('mode').value='sheet';load()
-const savedURL=sessionStorage.getItem('temu-read-url')||localStorage.getItem(sourceKey)
-if(savedURL){$('sheetUrl').value=savedURL;start().catch(()=>note('Hubungkan kembali.'))}
+async function restoreConnection(){
+ let savedURL=sessionStorage.getItem('temu-read-url')||localStorage.getItem(sourceKey)
+ const entry=new URLSearchParams(location.hash.slice(1)).get('sheet')
+ if(entry){
+  history.replaceState(null,'',location.pathname+location.search)
+  // Accept only the intended workbook for automatic setup via a shared link.
+  const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(entry))
+  const fingerprint=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')
+  if(fingerprint==='03e55a4494af84c1806b8280a8be3c8586f2953b7d8aa6c81f231cc97704d8cc')savedURL='https://docs.google.com/spreadsheets/d/'+entry+'/edit#gid=639394236'
+ }
+ if(savedURL){$('sheetUrl').value=savedURL;await start()}
+}
+restoreConnection().catch(()=>note('Hubungkan kembali.'))
 </script></html>
