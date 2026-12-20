@@ -1,0 +1,219 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Temu • Lost & Found</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#192c33;font:16px Arial,sans-serif}header{background:white;border-bottom:1px solid #dee5e7}main,nav{width:min(1180px,92%);margin:auto}nav,.row,section,button,.flex{display:flex;align-items:center;gap:12px}nav{height:74px}strong{font-size:26px;letter-spacing:-1px}nav span{border-left:1px solid #ddd;padding-left:16px;color:#52646a}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}nav svg{background:#007568;color:white;padding:7px;width:39px;height:39px;border-radius:12px}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #d9e1e4;border-radius:9px;padding:11px 14px;min-width:0}button{cursor:pointer;font-size:14px;font-weight:600;justify-content:center;gap:8px}button:hover,tbody tr:hover{background:#eef6f5}.primary{background:#007568;color:white;border-color:transparent}.primary:hover{background:#005c50}nav select{margin-left:auto;background:#f3f6f7;border:none;font-size:14px}main{padding:38px 0}.row{flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:-1px}p,small{color:#62747c;font-size:14px;line-height:1.55}p{margin-top:7px}.grow{flex:1}section{margin:26px 0;gap:18px}article,.panel{background:white;border:1px solid #e0e6e8;border-radius:15px;box-shadow:0 2px 4px #142f3804}article{flex:1;padding:22px;display:flex;gap:16px;align-items:center}article svg,.pic{padding:12px;width:48px;height:48px;background:#e7effe;color:#365fc0;border-radius:14px}article:nth-child(2) svg,.wait{color:#925700;background:#fff2d9}article:last-child svg,.done{background:#ddf6ec;color:#057253}b{display:block;font-size:30px;margin-top:4px}.filters{padding:20px}.search{position:relative;flex:1;min-width:220px}.search svg{position:absolute;top:12px;left:12px;color:#718189}.search input{padding-left:40px;width:100%}.filters input,.filters select{font-size:14px;height:43px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{border-block:1px solid #e6ebed;padding:14px 16px;text-align:left}th{color:#586a72;background:#f8fafb;font-weight:500}td:first-child,th:first-child{padding-left:22px}td:first-child{font-size:15px;font-weight:600}.pic{width:36px;height:36px;padding:8px;border-radius:9px;background:#f0f4f5;color:#4c636a}tbody tr{cursor:pointer}.wait,.done{display:inline-flex;align-items:center;padding:6px 11px;gap:7px;border-radius:22px}.wait:before,.done:before{content:'';background:currentColor;width:6px;height:6px;border-radius:50%}.plain{padding:6px;border:none;background:transparent;color:#547078}footer{padding:16px 22px}dialog{padding:26px;width:min(490px,94%);border:none;border-radius:18px;color:inherit}dialog::backdrop{background:#10292e75}label{font-size:14px;display:block;margin:15px 0;flex:1;min-width:0}label>*{display:block;width:100%;margin-top:6px}form .flex label{margin:0}#del{color:#bc383c}textarea{resize:vertical}#err{color:#af3124;margin:12px 0}#empty{text-align:center;padding:42px;white-space:normal}#local{text-align:center;margin:18px}
+@media(max-width:760px){nav span{display:none}main{padding:24px 0}h1{font-size:26px}.row .grow{flex-basis:100%}section{gap:6px;align-items:stretch;margin:18px 0}article{display:block;padding:12px 8px}article svg{width:32px;height:32px;padding:6px;display:block;margin-bottom:8px}article small{font-size:13px}b{font-size:24px}.filters{padding:12px;gap:7px}.search{flex-basis:100%}.filters select{flex:1;padding:6px}.filters input[type=month]{width:100%}button{padding:11px}.row>button{flex:1}nav{height:64px}td,th{padding:12px}nav select{max-width:52%}}
+.detail{color:#006e63;text-decoration:none;font-size:14px}.flag{display:block;color:#985806;margin-top:4px;font-size:12px}.review{background:#e9edfa;color:#394f92}td:first-child{white-space:normal;min-width:230px}article{min-width:0}article:nth-child(3) svg{background:#ddf6ec;color:#057253}article:nth-child(4) svg{background:#e9edfa;color:#394f92}#review[aria-pressed=true]{background:#fff2d9;color:#925700}@media(max-width:900px){section{display:grid;grid-template-columns:1fr 1fr}article{padding:14px}}@media(max-width:760px){article{display:flex;gap:9px}article svg{margin:0;flex:none}}
+#details{width:min(560px,94%)}dl{display:grid;grid-template-columns:38% 1fr;font-size:15px;line-height:1.5}dt,dd{margin:0;padding:9px 4px;border-bottom:1px solid #e4ebea;overflow-wrap:anywhere}dt{color:#52646a}.item{font-weight:600;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;overflow-wrap:anywhere}td:first-child,th:first-child{width:290px;min-width:270px;max-width:310px;position:sticky;left:0;background:white;z-index:1}th:first-child{background:#f8fafb}td:nth-child(n+8){max-width:250px;min-width:140px;white-space:normal;overflow-wrap:anywhere}td:first-child small{font-weight:400;display:block;font-size:13px;color:#536e77}.filters{flex-wrap:wrap}.scroll{scrollbar-color:#91a8ab #eef2f4}#categoryFilter{max-width:185px}.filters .search{min-width:240px}#info>div{margin-top:16px}dialog{max-height:92dvh}#info strong{font-size:18px;letter-spacing:0;overflow-wrap:anywhere}#info a{display:inline-block;margin-bottom:20px}tr:focus-visible{outline:2px solid #007568;outline-offset:-2px}button:disabled{opacity:.45;cursor:default}@media(max-width:760px){td:first-child,th:first-child{position:static;min-width:210px;max-width:240px}.filters select{min-width:115px}#categoryFilter{max-width:none}#details{padding:18px}.filters .search{min-width:100%}}
+:root{--blue:#235fde;--bg:white;--text:#171f2c;--muted:#647286;--line:#e5e9f0;--tint:#eff5ff;--soft:#f8fafd}
+body.dark{--bg:#141c2a;--text:#edf4ff;--muted:#b0bed3;--line:#324059;--tint:#263956;--blue:#85b5ff;--soft:#192435;color-scheme:dark}
+body{padding-left:224px;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+[hidden]{display:none!important}aside{position:fixed;inset:0 auto 0 0;width:224px;display:flex;flex-direction:column;gap:6px;padding:0 16px 22px;border-right:1px solid var(--line);background:var(--bg);z-index:10;overflow:auto}
+.brand,header{display:flex;align-items:center;gap:12px;background:var(--bg);height:78px;min-height:78px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px;margin:0 -16px 18px;padding-left:28px}
+.brand svg{color:white;background:#235fde;width:35px;height:35px;padding:6px;border-radius:50%}
+button,input,select,textarea,dialog,th:first-child,td:first-child,.plain,.panel{background:var(--bg);color:var(--text);border-color:var(--line)}
+button:hover,tbody tr:hover,tbody tr:hover td:first-child,aside button.active{background:var(--tint);color:var(--blue)}
+aside button{justify-content:flex-start;font-weight:500;padding:13px 12px;border:0;gap:13px}
+aside button svg,small,p,th,dt,td:first-child small{color:var(--muted)}aside button.active svg,#view,.detail{color:var(--blue)}
+aside small{padding:8px 12px;font-size:12px;letter-spacing:1px}select{font-size:14px}aside select{width:100%}hr{width:100%;border:0;border-top:1px solid var(--line);margin:16px 0 6px}
+header{padding:0 3%;position:sticky;top:0;z-index:4}h1{font-size:22px;font-weight:600;letter-spacing:-.6px;flex:1}header .search{max-width:340px}#q{font-size:14px;height:42px}.primary,.primary:hover{background:#235fde;border:0;color:white}.primary:hover{background:#1445b5}
+main{width:94%;max-width:1460px;padding:18px 0}#hint{margin:0 0 16px}
+.top,.bottom{display:grid;grid-template-columns:2fr 3fr;gap:22px;margin-bottom:22px}.bottom{grid-template-columns:1.85fr 1fr}
+.card,#stats{min-width:0;box-shadow:0 2px 8px #182b4b05;border:1px solid var(--line);border-radius:16px;padding:22px;margin:0}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:16px 12px;align-items:stretch}
+article{background:none;display:flex;align-items:start;justify-content:center;flex-direction:column;gap:9px;box-shadow:none;border:none;border-radius:0;padding:14px}
+article:nth-child(odd){border-right:1px solid var(--line)}article:nth-child(-n+2){border-bottom:1px solid var(--line)}
+#stats article svg{width:34px;height:34px;padding:7px;border:1px solid var(--line);background:var(--bg);color:var(--blue);border-radius:50%;margin:0;box-shadow:0 2px 4px #2221}
+b{font-weight:600;letter-spacing:-1px;font-size:29px}h3{font-size:16px;font-weight:600;margin:0;letter-spacing:-.3px}
+#heat{margin:20px 0 0;display:grid;grid-template-columns:34px repeat(12,1fr);gap:4px;align-items:center}
+#heat span,.axis{font-size:12px;color:var(--muted)}#heat i{height:24px;border-radius:4px;cursor:help}#heat i:hover{outline:2px solid var(--blue)}
+.legend{grid-column:1/-1;display:flex;gap:5px;align-items:center;justify-content:flex-end;margin-top:12px}#heat .legend i{width:22px;height:9px}
+#trend{margin:20px 0 12px;position:relative}#trend svg{width:100%;height:220px;stroke:none;display:block;overflow:visible}
+.axis{display:flex;justify-content:space-between;padding-left:28px}.ring{width:150px;aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center}.ring div{width:79%;height:79%;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center}
+#split button{width:100%;justify-content:start;padding:7px 0;font-weight:500;border:none;text-align:left}#split i{width:10px;height:10px;border-radius:3px}#split em{margin-left:auto;font-style:normal}
+td,th{border-color:var(--line)}th,th:first-child{background:var(--soft);position:sticky;top:0;z-index:2}th:first-child{z-index:3}.scroll{max-height:calc(100dvh - 310px);min-height:220px;overflow:auto;overscroll-behavior:contain}.filters{padding:14px}.panel{margin-top:10px;overflow:hidden}#menu,#veil{display:none}
+@media(max-width:1130px){body{padding-left:195px}aside{width:195px}.card{padding:16px}.top,.bottom{gap:12px}.top{grid-template-columns:42% 1fr}article{padding:9px}#heat{gap:3px}}
+@media(max-width:990px){body{padding:0}aside{transform:translateX(-105%);width:225px}.open aside{transform:none}.open #veil{display:block;position:fixed;inset:0;background:#10264255;z-index:8}#menu{display:flex}}
+@media(max-width:740px){.top,.bottom{grid-template-columns:1fr;margin-bottom:12px}header{flex-wrap:wrap;height:auto;padding:10px 3%;gap:8px}header .search{order:4;flex-basis:100%;max-width:none}h1{font-size:18px}#add{font-size:13px;padding:10px}#stats article{flex-direction:row;justify-content:start;align-items:center;padding:12px 6px}#stats{padding:6px}b{font-size:23px}#heat span{font-size:11px}#heat i{height:20px}#trend svg{height:165px}.scroll{max-height:60dvh}.filters{padding:9px}#hint{font-size:13px}.card{padding:14px}#tableView th:first-child{position:sticky;left:auto}#tableView td:first-child{position:static}#period{padding:8px}.brand{min-height:62px}}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);padding:14px 22px;color:white;background:#152b53;z-index:12;border-radius:12px;box-shadow:0 3px 14px #0002;min-width:260px;text-align:center;font-size:14px}
+summary{color:var(--blue);font-size:14px;cursor:pointer;padding:12px 0}details{margin-top:15px;border-block:1px solid var(--line)}#form>.flex:last-child{position:sticky;bottom:-26px;padding:12px 0;background:var(--bg)}#form input,#form textarea,#form select{font-size:16px;padding:9px}#dlg{width:min(540px,96%)}#storage{font-size:13px}
+@media(max-width:480px){#dlg{padding:16px}#form>.flex:last-child{bottom:-16px}#form .flex{gap:6px}#form input{padding:8px 5px}#form h2{font-size:20px}}
+</style>
+<aside id=side><div class=brand><i data-i=box></i>Temu</div>
+<button id=home class=active><i data-i=home></i>Dashboard</button>
+<button id=list><i data-i=list></i>Daftar barang</button>
+<button id=stored><i data-i=clock></i>Belum diklaim</button>
+<button id=returned><i data-i=check></i>Diklaim</button>
+<hr><small>RUANG DATA</small><select id=mode aria-label="Ruang data"><option value=demo>Data contoh</option><option value=real>Data saya</option></select>
+<button id=exporter><i data-i=down></i>Ekspor Excel</button>
+<div class=grow></div><small>TAMPILAN</small><button id=theme><i data-i=moon></i>Mode gelap</button></aside>
+<div id=veil></div>
+<header><button class=plain id=menu aria-label=Menu><i data-i=list></i></button><h1 id=heading>Dashboard</h1><div class=search><i data-i=search></i><input type=search id=q placeholder="Cari barang atau nomor form" aria-label=Pencarian></div><button class=primary id=add><i data-i=plus></i>Tambah barang</button></header>
+<main><p id=hint></p>
+<div id=dashboard><div class=top><section id=stats></section><div class=card><h3>Waktu penemuan</h3><div id=heat></div></div></div>
+<div class=bottom><div class=card><div class=flex><h3 class=grow>Tren barang temuan</h3><select id=period aria-label="Rentang grafik"><option value=30>30 hari</option><option value=14>14 hari</option><option value=7>7 hari</option></select></div><div id=trend></div><div class=flex><small class=grow id=range></small><button class=plain id=view>Lihat daftar →</button></div></div><div class=card><h3>Kategori terbanyak</h3><div id=split></div></div></div></div>
+<div id=tableView hidden><div class=flex><small id=count class=grow></small><button id=clear class=plain>Hapus pencarian</button></div>
+<div class=panel><div class="row filters"><input type=month id=month aria-label=Bulan><select id=categoryFilter aria-label=Kategori></select><select id=gate aria-label=Pintu></select><select id=statusFilter aria-label=Status><option value="">Semua status</option><option>Disimpan</option><option>Dikembalikan</option></select><button class=plain id=reset title="Reset filter" aria-label="Reset filter"><i data-i=reset></i></button></div>
+<div class=scroll><table><thead><tr><th id=itemTitle>Barang temuan<th>Nomor form<th>Pintu<th>Tanggal ditemukan<th>Waktu<th>Status<th>No.<th>Lokasi penemuan<th>Nama penemu<th>Petugas CS penerima barang<th>Klaim langsung di booth<th>Tindakan</tr></thead><tbody id=rows></tbody></table></div></div></div><p id=local>Data tersimpan di browser ini. Ekspor secara berkala untuk cadangan.</p></main>
+<div id=toast hidden role=status></div><dialog id=dlg><form id=form><div class=flex><h2 class=grow id=title></h2><button type=button id=closeDlg aria-label=Tutup>×</button></div><p id=storage></p><label>Barang temuan *<input name=item required maxlength=650 placeholder="Contoh: Payung lipat biru" autocomplete=off></label><div class=flex><label>No.<input name=no maxlength=20></label><label>Kategori<select id=cat name=cat></select></label></div><div class=flex><label>Pintu / lokasi *<input name=location required list=places maxlength=60 placeholder="Pintu 1"></label><label>Nomor form *<input name=num required maxlength=30></label></div><datalist id=places></datalist><div class=flex style="margin-top:14px"><label>Tanggal ditemukan *<input name=date required type=date></label><label>Waktu (WIB) *<input type=time name=time required></label></div><details><summary>Detail penemuan dan petugas</summary><label>Lokasi penemuan<input name=place maxlength=160></label><div class=flex><label>Nama penemu<input name=finder maxlength=100></label><label>Petugas CS penerima barang<input name=cs maxlength=100></label></div><label>Klaim langsung di booth<input name=claim maxlength=300></label></details><label>Status<select name=state><option>Disimpan</option><option>Dikembalikan</option></select></label><label>Catatan<textarea name=notes maxlength=500 placeholder="Ciri barang, lokasi penyimpanan, atau bukti serah terima"></textarea></label><small>Hindari mencatat nomor identitas atau kartu bank lengkap.</small><div id=err role=alert></div><div class=flex><button type=button id=del>Hapus</button><div class=grow></div><button id=cancel type=button>Batal</button><button class=primary>Simpan</button></div></form></dialog>
+<script>
+function workbook(rows){
+const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',ss=ns+'spreadsheetml/2006/main',mime='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+const link=(type,path)=>'<Relationships xmlns="'+ns+'package/2006/relationships"><Relationship Id="rId1" Type="'+rel+'/'+type+'" Target="'+path+'"/></Relationships>'
+const files={'[Content_Types].xml':'<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+mime+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+mime+'worksheet+xml"/></Types>',
+'_rels/.rels':link('officeDocument','xl/workbook.xml'),
+'xl/workbook.xml':'<workbook xmlns="'+ss+'" xmlns:r="'+rel+'"><sheets><sheet name="Lost &amp; Found" sheetId="1" r:id="rId1"/></sheets></workbook>',
+'xl/_rels/workbook.xml.rels':link('worksheet','worksheets/sheet1.xml'),
+'xl/worksheets/sheet1.xml':'<worksheet xmlns="'+ss+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><cols>'+[10,18,28,35,22,60,38,30,38,38,24,20,48].map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>'+rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((s,j)=>'<c r="'+String.fromCharCode(65+j)+(i+1)+'" t="inlineStr"><is><t>'+esc(s).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'')+'</t></is></c>').join('')+'</row>').join('')+'</sheetData><autoFilter ref="A1:M'+rows.length+'"/></worksheet>'}
+let chunks=[],central=[],offset=0,size=0,enc=new TextEncoder(),u=n=>[n&255,n>>>8&255],v=n=>[...u(n),...u(n>>>16)]
+for(let [name,content] of Object.entries(files)){let body=enc.encode(content),fn=enc.encode(name),crc=-1
+for(let byte of body){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+let h=[20,0,0,0,0,0,0,0,33,0,...v(~crc),...v(body.length),...v(body.length),...u(fn.length),0,0]
+let a=new Uint8Array([80,75,3,4,...h,...fn]),b=new Uint8Array([80,75,1,2,20,0,...h,...Array(10).fill(0),...v(offset),...fn]);chunks.push(a,body);central.push(b);offset+=a.length+body.length;size+=b.length}
+return new Blob([...chunks,...central,new Uint8Array([80,75,5,6,0,0,0,0,...u(central.length),...u(central.length),...v(size),...v(offset),0,0])],{type:mime+'sheet'})}
+function excel(rows,name){let a=document.createElement('a');a.href=URL.createObjectURL(workbook(rows));a.download=name+'.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+
+</script><script>
+const types=[
+['Dompet',/dompet|wallet|domet|dompt/,'M3 6h18v14H3zM3 6l14-4v4M21 11h-6v4h6'],
+['Ponsel',/\bhp\b|handphone|hand phone|ponsel|iphone|samsung|oppo|xiaomi|vivo|redmi|realme|huawei|smartphone/,'M6 2h12v20H6zM11 18h2M10 5h4'],
+['Tas & kantong',/\btas|pouch|poch|bag\b|kantong|bungkus|plastik|ransel|koper|paper bag|totebag/,'M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4'],
+['Kunci',/kunci|\bkey\b|remote mobil/,'M12 10a5.5 5.5 0 1 1 3 3L7 21H3v-4zM17 7h.1'],
+['Jam tangan',/jam tangan|smartwatch|apple watch|arloji|\bjam\b/,'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 6l1-5h6l1 5M8 18l1 5h6l1-5M12 9v3l2 1'],
+['Kacamata',/kaca ?mata|glasses|kaca mta/,'M2 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0M14 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0M10 13q2-3 4 0M2 13l2-8m18 8-2-8'],
+['Payung',/payung|umbrella/,'M2 12a10 9 0 0 1 20 0zM12 12v7a2 2 0 0 0 4 0M12 3q-5 5-4 9M12 3q5 5 4 9'],
+['Botol & wadah',/botol|tumbl|tumbl[e]?r|tumbler|tumbler|tupper|tempat minum|tempat makan|termos|bekal|tumbel|tumbal|\bbottle/,'M9 2h6v4l3 4v11H6V10l3-4zM9 6h6M6 12h12M6 18h12'],
+['Audio',/earbud|earphone|earpod|head ?(set|phone|seat)|air ?pod|tws|speaker|handsfree|buds/,'M3 14v-3a9 9 0 0 1 18 0v3M3 13h5v8H5l-2-2zM21 13h-5v8h3l2-2z'],
+['Kartu & pembayaran',/kartu|debit|debet|kredit|\batm\b|fl[a-z]*z|e[ -]?money|brizzi|bca|bank|mandiri|tapcash|\bcard\b/,'M2 5h20v14H2zM2 9h20M5 15h5'],
+['Identitas & dokumen',/ktp|\bsim\b|stnk|npwp|paspor|dokumen|surat|karcis|tiket|buku|passport|identitas/,'M5 2h10l4 4v16H5zM14 2v6h5M8 12h8M8 16h6'],
+['Uang',/uang|rupiah|\brp|koin|\btips?\b|tipping|tunai/,'M2 6h20v12H2zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M5 12h.1M19 12h.1'],
+['Elektronik',/charger|casan|kabel|power ?bank|adaptor|laptop|ipad|kamera|tablet|mouse|vape|flashdisk|carger|rokok elektrik|pod\b|cas hp/,'M7 3v6m10-6v6M5 9h14v2a7 7 0 0 1-14 0zM12 18v4'],
+['Pakaian',/jaket|jacket|kaos|baju|celana|hoodie|topi|syal|kerudung|hijab|mukena|sweater|rompi|kemeja|kaus|sepatu|sandal|scarf|selendang|jilbab/,'M8 3a4 4 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z'],
+['Aksesori',/anting|cincin|kalung|gelang|bros|perhiasan|jepit|ikat rambut|liontin|gantungan|band[o]|aksesor/,'M3 9l5-6h8l5 6-9 12zM3 9h18M12 21L8 9l4-6 4 6z'],
+['Mainan',/mainan|boneka|lego|mobilan|mobil-mobil/,'M5 10 3 7a3 3 0 0 1 5-3l1 2h6l1-2a3 3 0 0 1 5 3l-2 3a8 8 0 1 1-14 0M9 12v1m6-1v1m-4 4h2'],
+['Perawatan',/kosmetik|lip|obat|parfum|masker|make ?up|bedak|sisir|hand ?sanitizer/,'M7 12h10v10H7zM9 12V5l6-3v10M7 16h10'],
+['Belum terklasifikasi',/./,'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5']]
+function category(r){let i=types.findIndex(t=>t[0]===r.cat);if(i>=0)return i
+let best=Infinity,idx=types.length-1
+types.slice(0,-1).forEach((t,j)=>{let pos=r.item.toLowerCase().search(t[1]);if(pos>=0&&pos<best){idx=j;best=pos}})
+return idx}
+function symbol(i){let hue=[32,213,267,166,350,195,210,178,264,218,186,140,35,330,295,18,343,202][i];return '<svg class="pic" style="color:hsl('+hue+' 60% 35%);background:hsl('+hue+' 65% 94%)" viewBox="0 0 24 24" role="img" aria-label="'+types[i][0]+'"><path d="'+types[i][2]+'"/></svg>'}
+
+</script><script>
+const $=id=>document.getElementById(id), paths={box:'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',plus:'M12 4v16M4 12h16',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',bag:'M4 8h16l1 13H3zM8 10V6a4 4 0 0 1 8 0v4',phone:'M6 2h12v20H6zM11 18h2',key:'M13 8a5 5 0 1 0 5 5l-9 9H3v-5z',wallet:'M3 6h18v14H3zM3 6l14-4v4M21 11h-6v4h6',umbrella:'M2 12a10 9 0 0 1 20 0zM12 12v7a2 2 0 0 0 4 0',watch:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0M8 6l1-5h6l1 5M8 18l1 5h6l1-5M12 9v3l2 1'}
+Object.assign(paths,{list:'M3 5h18M3 12h18M3 19h18',home:'M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9',moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z'})
+function icon(i,c=''){return '<svg aria-hidden="true" class="'+c+'" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'}
+document.querySelectorAll('i').forEach(e=>e.outerHTML=icon(e.dataset.i))
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const demo=['Dompet kulit cokelat','Ponsel hitam','Tas selempang krem','Payung lipat navy','Jam tangan silver','Kunci mobil','Tas belanja hijau','Earbuds putih','Botol minum biru','Kacamata hitam','Ponsel merah','Dompet kartu'].map((item,i)=>({item,location:['Pintu 1','Pintu 2','Pintu 3','Pintu 4'][i%4],num:String([100000,800000,550000,400000][i%4]+12-i),date:'2026-12-'+(20-Math.floor(i/2)),time:i%2?'10:15':'14:30',no:String(12-i),place:['Lobi utama','Area parkir','Taman','Ruang tunggu'][i%4],finder:'Penemu '+(i+1),cs:'Petugas '+(i%3+1),claim:i%3===2?'Sudah diambil':'Belum diklaim',state:i%3===2?'Dikembalikan':'Disimpan',notes:''}))
+const categoryOptions=types.map(t=>'<option>'+esc(t[0])+'</option>').join('')
+$('categoryFilter').innerHTML='<option value="">Semua kategori</option>'+categoryOptions
+$('cat').innerHTML='<option value="">Otomatis</option>'+categoryOptions
+const headers=['No.','Pintu','Nomor Form Lost & Found','Hari/tanggal penemuan','Waktu penemuan','Barang temuan','Lokasi penemuan','Nama penemu','Nama petugas CS penerima barang','Klaim langsung di booth','Kategori','Status','Catatan']
+function cells(r){return [r.no,r.rawGate||r.location,r.num,r.rawDate||fmt(r,'full'),r.rawTime||r.time,r.item,r.place,r.finder,r.cs,r.claim,types[category(r)][0],r.state,r.notes].map(x=>x||'')}
+const examples=Array.from({length:136},(_,i)=>{
+let d=new Date(Date.now()+25200000-Math.floor(i/5)*86400000),r=demo[(i*7+Math.floor(i/8))%demo.length],returned=i%3===0
+return {...r,no:String(136-i),item:r.item,num:String(300136-i),date:d.toISOString().slice(0,10),time:String(8+(i*7+Math.floor(i/4))%13).padStart(2,'0')+':'+String(13*i%60).padStart(2,'0'),state:returned?'Dikembalikan':'Disimpan',location:'Pintu '+(1+i%4),place:['Lobi','Taman','Area parkir','Koridor'][i%4],finder:'Penemu '+(i+1),cs:'Petugas '+(i%4+1),claim:returned?'Diklaim':'Belum diklaim'}
+}).filter((r,i)=>i%5<=((i/5|0)*11%5))
+let excluded=[],data,shown,editing,source=false,review=false
+const fmt=(r,style)=>r.date?new Date(r.date+'T12:00').toLocaleDateString('id-ID',{dateStyle:style}):'—'
+
+const key=()=>'temu-public-v1-'+$('mode').value
+function load(){source=false
+$('add').style.display=''
+
+$('itemTitle').textContent='Barang temuan'
+$('statusFilter').innerHTML='<option value="">Semua status</option>'+(source?'<option>Belum diklaim</option><option>Diklaim</option><option>Perlu cek</option>':'<option>Disimpan</option><option>Dikembalikan</option>')
+$('local').textContent=source?'Salinan 20 Desember 2026 • Klik baris untuk melihat detail. Perubahan di Sheets belum tersinkron otomatis.':'Data tersimpan di browser ini. Ekspor secara berkala untuk cadangan.'
+
+let sample=$('mode').value==='demo';data=JSON.parse(localStorage.getItem(key()))??(sample?examples:[]);$('hint').textContent=sample?'Data fiktif. Pilih “Data saya” untuk mencatat di browser ini saja.':'Data tersimpan di perangkat ini saja. Hindari mengisi informasi sensitif.';reset();go('home')}
+function reset(){excluded=[];review=false;for(let id of ['categoryFilter','month','q','gate','statusFilter'])$(id).value='';render()}
+function render(){
+let g=$('gate').value,locations=[...new Set(data.map(r=>r.location))].sort(),opts=locations.map(l=>'<option>'+esc(l)+'</option>').join('')
+$('gate').innerHTML='<option value="">Semua pintu</option>'+opts;$('places').innerHTML=opts;if(locations.includes(g))$('gate').value=g
+
+shown=data.filter(r=>!excluded.includes(category(r))&&(!$('categoryFilter').value||types[category(r)][0]===$('categoryFilter').value)&&(!review||r.notes||r.state==='Perlu cek')&&r.date.startsWith($('month').value)&&(!$('gate').value||r.location===$('gate').value)&&(!$('statusFilter').value||r.state===$('statusFilter').value)&&[r.item,r.num,r.location,r.place,types[category(r)][0]].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase())).sort((a,b)=>source?b.row-a.row:(b.date+b.time).localeCompare(a.date+a.time))
+let total=shown.length,back=shown.filter(r=>r.state===(source?'Diklaim':'Dikembalikan')).length
+let check=shown.filter(r=>r.state==='Perlu cek').length
+$('stats').innerHTML=['Total barang','Belum diklaim','Diklaim',source?'Perlu cek':'Pintu aktif'].map((label,i)=>'<article>'+icon(['box','clock','check','home'][i])+'<div><small>'+label+'</small><b>'+[total,total-back-check,back,source?check:locations.length][i]+'</b></div></article>').join('')
+$('rows').innerHTML=shown.map(r=>{
+let i=category(r),c=cells(r)
+return '<tr tabindex="0" data-id="'+data.indexOf(r)+'"><td><div class=flex>'+symbol(i)+'<div><span class=item>'+esc(r.item)+'</span><small>'+esc(types[i][0])+'</small></div></div>'+(source&&r.notes?'<span class=flag>'+esc(r.notes)+'</span>':'')+'</td><td>'+esc(r.num)+'</td><td>'+esc(r.location)+'</td><td>'+fmt(r,'medium')+'</td><td>'+esc(r.time)+'</td><td><span class="'+(r.state==='Perlu cek'?'wait review':(r.state==='Disimpan'||r.state==='Belum diklaim')?'wait':'done')+'">'+esc(r.state)+'</span></td>'+[0,6,7,8,9].map(j=>'<td>'+esc(c[j]||'—')+'</td>').join('')+'<td><button class=plain>'+(source?'Detail':icon('edit')+' Edit')+'</button></td></tr>'}).join('')||'<tr><td colspan=12 id=empty>'+(data.length?'Tidak ada barang yang sesuai filter.':'Belum ada catatan. Klik Tambah barang untuk memulai.')+'</td></tr>'
+$('count').textContent=total+' dari '+data.length+' barang'+(excluded.length?' • kategori lain':'')
+$('clear').hidden=!$('q').value
+$('rows').closest('.scroll').scrollTo(0,0)
+$('exporter').disabled=!total
+}
+let adding=false,toastTimer
+function edit(i){editing=i;adding=i<0&&$('mode').value!=='real'
+let pool=adding?JSON.parse(localStorage.getItem('temu-public-v1-real')||'[]'):data
+$('storage').textContent=i<0?'Tersimpan di Data saya pada browser ini. * Wajib diisi.':'Ruang aktif • '+$('mode').selectedOptions[0].text
+$('form').querySelector('details').open=i>=0
+let now=new Date(Date.now()+25200000).toISOString(),num=100001;while(pool.some(r=>r.num===String(num)))num++
+let r=data[i]||{item:'',location:'',num:String(num),date:now.slice(0,10),time:now.slice(11,16),state:'Disimpan',notes:''}
+$('form').reset()
+for(let k in r){let el=$('form').elements.namedItem(k);if(el)el.value=r[k]}
+if(!r.no)$('form').elements.namedItem('no').value=String(Math.max(0,...pool.map(x=>Number(x.no)||0),pool.length)+1)
+$('title').textContent=i<0?'Tambah barang':'Detail barang';$('del').style.display=i<0?'none':'';$('err').textContent='';$('dlg').showModal();$('dlg').scrollTop=0;$('form').elements.namedItem('item').focus()}
+function save(a){try{localStorage.setItem(adding?'temu-public-v1-real':key(),JSON.stringify(a))}catch{$('err').textContent='Gagal menyimpan. Periksa ruang penyimpanan browser.';return}let deleted=!adding&&a.length<data.length
+$('dlg').close()
+if(adding){$('mode').value='real';$('mode').onchange();adding=false}else{data=a;reset()}
+go('list');$('toast').textContent=deleted?'Barang dihapus':editing<0?'Barang tersimpan di Data saya':'Perubahan tersimpan'
+$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+$('form').onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(new FormData(e.target));for(let k in r)r[k]=r[k].trim()
+if(!r.item||!r.num||!r.location)return $('err').textContent='Lengkapi barang, nomor dan pintu.'
+let pool=adding?JSON.parse(localStorage.getItem("temu-public-v1-real")||"[]"):data;if(pool.some((a,i)=>i!==editing&&a.num.toLowerCase()===r.num.toLowerCase()))return $('err').textContent='Nomor form sudah digunakan.'
+let a=pool.slice();if(editing<0)a.unshift(r);else a[editing]=r;save(a)}
+$('del').onclick=()=>{if(confirm('Hapus catatan ini secara permanen?'))save(data.filter((_,i)=>i!==editing))}
+$('cancel').onclick=$('closeDlg').onclick=()=>$('dlg').close();$('add').onclick=()=>edit(-1);$('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='TR')e.target.click()}
+$('rows').onclick=e=>{let tr=e.target.closest('[data-id]');if(tr){edit(+tr.dataset.id)}}
+$('mode').onchange=()=>{localStorage.setItem('public-mode',$('mode').value);load()};$('reset').onclick=()=>{reset();go('list')}
+for(let id of ['categoryFilter','q','month','gate','statusFilter'])$(id).oninput=()=>render()
+$('exporter').onclick=()=>excel([headers,...shown.map(cells)],key())
+function graphs(){
+const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],grid=days.map(()=>Array(12).fill(0)),dates={},counts=types.map(()=>0)
+for(let r of data){
+counts[category(r)]++
+if(!r.date||source&&!r.date.startsWith('2026-12'))continue
+dates[r.date]=(dates[r.date]||0)+1
+if(/^\d\d:\d\d$/.test(r.time))grid[(new Date(r.date).getUTCDay()+6)%7][Math.floor(+r.time.slice(0,2)/2)]++
+}
+let peak=Math.max(...grid.flat()),tone=n=>'color-mix(in srgb,#225fe5 '+(n?18+82*n/peak:5)+'%,var(--bg))'
+$('heat').innerHTML=grid.map((row,i)=>'<span>'+days[i]+'</span>'+row.map((v,j)=>'<i title="'+days[i]+' '+(2*j)+'.00–'+(2*j+1)+'.59 · '+v+' barang" style="background:'+tone(v)+'"></i>').join('')).join('')+'<span></span>'+grid[0].map((_,i)=>'<span>'+String(i*2).padStart(2,0)+'</span>').join('')+'<div class=legend><span>0</span>'+[0,.2,.4,.6,.8,1].map(x=>'<i style="background:'+tone(x*peak)+'"></i>').join('')+'<span>'+peak+' barang</span></div>'
+$('period').options[0].textContent=source?'Bulan ini':'30 hari';let last=Date.parse(Object.keys(dates).sort().pop()||new Date().toISOString()),n=+$('period').value||30
+if (source)n=Math.min(n,Math.max(2,new Date(last).getUTCDate()));
+let keys=Array.from({length:n},(_,i)=>new Date(last-(n-1-i)*86400000).toISOString().slice(0,10)),values=keys.map(k=>dates[k]||0),max=Math.ceil(Math.max(1,...values)/4)*4
+const label=k=>new Date(k).toLocaleDateString('id-ID',{day:'numeric',month:'short',timeZone:'UTC'})
+let x=i=>35+550*i/(n-1),y=v=>202-v/max*192,points=values.map((v,i)=>x(i)+','+y(v)).join(' ')
+$('trend').innerHTML='<svg viewBox="0 0 600 215" preserveAspectRatio="none" role="img" aria-label="Tren jumlah temuan per hari"><defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#2975ed" stop-opacity=".28"/><stop offset="1" stop-color="#2975ed" stop-opacity=".01"/></linearGradient></defs>'+[0,1,2,3,4].map(i=>'<path d="M35 '+y(i*max/4)+'H585" stroke="var(--line)" stroke-dasharray="5 5"/><text x="1" y="'+(y(i*max/4)+4)+'" font-size="14" fill="var(--muted)">'+i*max/4+'</text>').join('')+'<polygon fill="url(#fill)" points="35,202 '+points+' 585,202"/><polyline fill="none" points="'+points+'" stroke="var(--blue)" stroke-width="2.5"/>'+values.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3" fill="var(--blue)"/><rect x="'+(x(i)-275/(n-1))+'" y="0" width="'+550/(n-1)+'" height="210" fill="transparent"><title>'+label(keys[i])+' · '+v+' barang</title></rect>').join('')+'</svg><div class=axis>'+[0,.33,.67,1].map(z=>'<span>'+label(keys[Math.round(z*(n-1))])+'</span>').join('')+'</div>'
+$('range').textContent=values.reduce((a,b)=>a+b,0)+' temuan dalam '+n+' hari'
+let ranked=counts.map((v,i)=>[i,v]).filter(t=>t[1]).sort((a,b)=>b[1]-a[1]).slice(0,3),colors=['#225fe5','#63a3ff','#81d9ef','#c6d4e9'],angle=0
+let rem=data.length-ranked.reduce((s,t)=>s+t[1],0);if(rem)ranked.push([-1,rem])
+let stops=ranked.map(([i,v],j)=>{let start=angle;angle+=360*v/data.length;return colors[j]+' '+start+'deg '+angle+'deg'}).join(',')
+$('split').innerHTML='<div class=ring style="background:'+(stops?'conic-gradient('+stops+')':'var(--line)')+'"><div><b>'+data.length+'</b><small>Barang</small></div></div>'+ranked.map(([i,v],j)=>'<button data-kind="'+i+'"><i style="background:'+colors[j]+'"></i>'+(i<0?'Kategori lainnya':esc(types[i][0]))+'<em>'+v+'</em></button>').join('')
+}
+function go(id){
+document.body.classList.remove('open')
+let home=id==='home'
+$('dashboard').hidden=!home;$('tableView').hidden=home
+for(let k of ['home','list','stored','returned'])$(k).classList.toggle('active',k===id)
+$('heading').textContent=home?'Dashboard':'Daftar barang'
+if(home)graphs()
+window.scrollTo(0,0)
+}
+for(let id of ['home','list','stored','returned'])$(id).onclick=()=>{reset();if(id==='stored'||id==='returned')$('statusFilter').selectedIndex=id==='stored'?1:2;go(id);render()}
+$('split').onclick=e=>{let btn=e.target.closest('button');if(!btn)return;reset();let i=+btn.dataset.kind;if(i>=0)$('categoryFilter').value=types[i][0];else excluded=Array.from($('split').querySelectorAll('button')).map(t=>+t.dataset.kind);go('list');render()}
+$('period').onchange=graphs
+$('view').onclick=()=>$('list').click()
+$('clear').onclick=()=>{$('q').value='';render()}
+$('menu').onclick=()=>document.body.classList.toggle('open')
+$('veil').onclick=()=>document.body.classList.remove('open')
+function theme(dark){document.body.classList.toggle('dark',dark);$('theme').innerHTML=icon('moon')+(dark?'Mode terang':'Mode gelap')}
+theme(localStorage.getItem('public-dark')==='1')
+$('theme').onclick=()=>{let d=!document.body.classList.contains('dark');theme(d);localStorage.setItem('public-dark',d?'1':'0')}
+$('q').oninput=()=>{if(!$('dashboard').hidden)go('list');render()}
+$('categoryFilter').oninput=()=>{excluded=[];render()}
+
+$('mode').value=localStorage.getItem('public-mode')==='real'?'real':'demo';load()
+
+</script></html>
