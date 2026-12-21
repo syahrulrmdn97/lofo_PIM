@@ -160,7 +160,7 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 <button id=list><i data-i=list></i>Daftar barang</button>
 <button id=stored><i data-i=clock></i>Belum diklaim</button>
 <button id=returned><i data-i=check></i>Diklaim</button>
-<hr><select id=mode aria-label="Ruang data"><option value=sheet>Salinan Des 2026</option><option id=cloudOpt value=cloud hidden disabled>Google Sheets</option><option value=real>Data saya</option></select>
+<button id=tenantNav><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Peta Tenant</button><hr><select id=mode aria-label="Ruang data"><option value=sheet>Salinan Des 2026</option><option id=cloudOpt value=cloud hidden disabled>Google Sheets</option><option value=real>Data saya</option></select>
 <button id=logBtn><i data-i=clock></i>Riwayat</button>
 <button id=syncBtn><i data-i=reset></i>Sinkronisasi</button>
 <div id=syncLabel role=status>Belum terhubung</div>
@@ -168,6 +168,8 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 <div class=grow></div><small>TAMPILAN</small><button id=theme><i data-i=moon></i>Mode gelap</button></aside>
 <div id=veil></div>
 <header><button class=plain id=menu aria-label=Menu><i data-i=list></i></button><img class="mobilePim" src="pim.webp" alt="PIM" width="39" height="34"><h1 id=heading>Dashboard</h1><div class=search><i data-i=search></i><input type=search id=q placeholder="Cari barang, pintu, nama, atau teks lain…" aria-label=Pencarian></div><button class=primary id=add><i data-i=plus></i>Tambah barang</button></header>
+<style>.mapping main,.mapping header .search,.mapping #add,body:not(.mapping) #tenantFrame{display:none!important}#tenantFrame{width:100%;display:block;height:calc(100dvh - 72px);border:0}</style>
+<iframe title="Peta Tenant PIM" id=tenantFrame></iframe>
 <main><button class=plain id=mobileSync hidden></button><p id=hint></p>
 <div id=dashboard><section id=stats></section><div class="card atlas">
  <div class="mapHead"><h3>Peta temuan</h3></div>
@@ -392,6 +394,7 @@ if(initial){
  try{localStorage.setItem(sourceKey,url)}catch{sessionStorage.setItem('temu-read-url',url)}
  $('cloudOpt').disabled=false;$('cloudOpt').hidden=false
  if($('mode').value!=='real'||$('syncDlg').open){
+  const keepMap=document.body.classList.contains('mapping')
   const wasHome=!$('dashboard').hidden
   $('mode').value='cloud'
   if(wasHome||$('syncDlg').open)load()
@@ -402,6 +405,7 @@ if(initial){
    for(const [k,v] of Object.entries(saved))$(k).value=k==='statusFilter'?({'Diklaim':'Dikembalikan','Belum diklaim':'Disimpan'}[v]||v):v
    go(active);render()
   }
+  if(keepMap)go('tenantNav')
  }
  $('syncDlg').close()
 }
@@ -639,7 +643,19 @@ $('all').onclick=()=>$('list').click()
 $('recent').onclick=$('rows').onclick
 $('stats').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}}
 $('stats').onclick=e=>{let a=e.target.closest('article');if(!a)return;let i=+a.dataset.stat;$(['list','stored','returned','list'][i]).click();if(i===3&&(source||connected())){$('statusFilter').value='Perlu cek';render()}}
+$('tenantNav').onclick=()=>go('tenantNav')
 function go(id){
+const mapOpen=id==='tenantNav'
+document.body.classList.toggle('mapping',mapOpen)
+$('tenantNav').classList.toggle('active',mapOpen)
+if(mapOpen){
+ if(!$('tenantFrame').hasAttribute('src'))$('tenantFrame').src='peta-tenant-v2.html'
+ document.body.classList.remove('open')
+ for(let k of ['home','list','stored','returned'])$(k).classList.remove('active')
+ $('heading').textContent='Peta Tenant'
+ window.scrollTo(0,0)
+ return
+}
 document.body.classList.remove('open')
 let home=id==='home'
 $('dashboard').hidden=!home;$('tableView').hidden=home
