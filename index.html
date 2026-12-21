@@ -154,15 +154,17 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
  .peakKey{padding:5px 6px}.dayBar em{border-radius:3px 3px 0 0}
  .dayBar .skipSmall{display:none}
 }
+#archiveView .filters label{max-width:200px;margin:0}#archiveView .filters{align-items:end}#archiveView .scroll{margin-top:14px;max-height:60dvh}#archiveView h2{font-size:20px}#archiveInfo{margin-top:8px}body.archiving header .search,body.archiving #add,body.archiving #hint,body.archiving #local,body.archiving #mobileSync{display:none!important}
+@media(max-width:990px){#syncBtn,#sheetUrl,#readOnly,#disconnect{display:none}#syncDlg label{display:none}#mobileSync{cursor:default}#shareSync{font-size:13px}}
 </style>
 <aside id=side><div class=brand><img src="pim.webp" alt="Pondok Indah" width="60" height="52"><div>PIM<span>Lost &amp; Found</span></div></div>
 <button id=home class=active><i data-i=home></i>Dashboard</button>
 <button id=list><i data-i=list></i>Daftar barang</button>
 <button id=stored><i data-i=clock></i>Belum diklaim</button>
 <button id=returned><i data-i=check></i>Diklaim</button>
-<button id=tenantNav><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Peta Tenant</button><hr><select id=mode aria-label="Ruang data"><option value=sheet>Salinan Des 2026</option><option id=cloudOpt value=cloud hidden disabled>Google Sheets</option><option value=real>Data saya</option></select>
+<button id=archiveNav><i data-i=clock></i>Arsip Data</button><button id=tenantNav><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Peta Tenant</button><hr><select id=mode aria-label="Ruang data"><option value=sheet>Salinan Des 2026</option><option id=cloudOpt value=cloud hidden disabled>Google Sheets</option><option value=real>Data saya</option></select>
 <button id=logBtn><i data-i=clock></i>Riwayat</button>
-<button id=syncBtn><i data-i=reset></i>Sinkronisasi</button>
+<button id=syncBtn><i data-i=reset></i>Sinkronisasi</button><button id=shareSync hidden><i data-i=down></i>Bagikan koneksi ke HP</button>
 <div id=syncLabel role=status>Belum terhubung</div>
 <button id=exporter><i data-i=down></i>Ekspor Excel</button>
 <div class=grow></div><small>TAMPILAN</small><button id=theme><i data-i=moon></i>Mode gelap</button></aside>
@@ -183,7 +185,7 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 <div class=bottom><div class="card daily"><div class=flex><h3 class=grow>Tren barang temuan</h3><select id=period aria-label="Rentang grafik"><option value=30>30 hari</option><option value=14>14 hari</option><option value=7>7 hari</option></select></div><div id=trend></div><div class=flex><small class=grow id=range></small><button class=plain id=view>Lihat daftar →</button></div></div><div class=card><h3>Kategori terbanyak</h3><div id=split></div></div></div><div class=bottom><div class=card><div class=flex><h3 class=grow>Barang terbaru</h3><button class=plain id=all>Lihat semua →</button></div><div id=recent></div></div><div class=card><h3>Waktu penemuan</h3><div id=heat></div></div></div></div>
 <div id=tableView hidden><div class=flex><small id=count class=grow></small><button id=clear class=plain>Hapus pencarian</button><button id=colSwitch aria-pressed=false>Kolom tambahan</button></div><p id=colInfo hidden>Untuk melihat data lengkap, buka <button id=linkSheet>Sinkronisasi</button> dan hubungkan Google Sheets. Data pribadi disembunyikan di salinan publik.</p>
 <div class=panel><div class="row filters"><input type=month id=month aria-label=Bulan><select id=categoryFilter aria-label=Kategori></select><select id=gate aria-label=Pintu></select><select id=statusFilter aria-label=Status><option value="">Semua status</option><option>Disimpan</option><option>Dikembalikan</option><option>Perlu cek</option></select><button id=checks hidden>Cek data</button><button class=plain id=reset title="Reset filter" aria-label="Reset filter"><i data-i=reset></i></button></div>
-<div class=scroll><table><thead><tr><th id=itemTitle>Barang temuan<th>Nomor form<th>Pintu<th>Tanggal ditemukan<th>Waktu<th>Status<th>No.<th>Lokasi Ditemukan<th>Penemu Barang<th>Petugas / Customer Service Penerima Barang<th>Keterangan klaim<th>Kontak Jika Barang Sudah di Klaim<th>Foto<th>Tindakan</tr></thead><tbody id=rows></tbody></table></div></div></div><p id=local>Data tersimpan di browser ini. Ekspor secara berkala untuk cadangan.</p></main>
+<div class=scroll><table><thead><tr><th id=itemTitle>Barang temuan<th>Nomor form<th>Pintu<th>Tanggal ditemukan<th>Waktu<th>Status<th>No.<th>Lokasi Ditemukan<th>Penemu Barang<th>Petugas / Customer Service Penerima Barang<th>Keterangan klaim<th>Kontak Jika Barang Sudah di Klaim<th>Foto<th>Tindakan</tr></thead><tbody id=rows></tbody></table></div></div></div><div id=archiveView hidden><div class="card"><div class="row"><div class=grow><h2>Arsip data temuan</h2><p>Salinan per bulan · data yang tersimpan pada perangkat ini dan salinan publik Desember.</p></div><button id=archiveSave>Simpan cadangan sekarang</button></div><div class="row filters"><label for=archiveYear>Tahun<select id=archiveYear></select></label><label for=archiveMonth>Bulan<select id=archiveMonth></select></label><button id=archiveExport class=primary>Ekspor Excel</button></div><p id=archiveInfo role=status></p><div class=scroll><table><thead><tr><th>Barang temuan</th><th>Nomor form</th><th>Pintu</th><th>Tanggal</th><th>Waktu</th><th>Status</th><th>Kategori</th></tr></thead><tbody id=archiveRows></tbody></table></div></div></div><p id=local>Data tersimpan di browser ini. Ekspor secara berkala untuk cadangan.</p></main>
 <dialog id=syncDlg><div class=flex><h2 class=grow>Google Sheets</h2><button data-close=syncDlg aria-label=Tutup>×</button></div>
 <p>Tempel link tab Desember 2026. Browser mengingat link sampai kamu memilih Putuskan. Pemeriksaan otomatis setiap 15 detik saat aktif.</p>
 <label>Link Google Sheets<input type=url id=sheetUrl placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete=off></label>
@@ -342,7 +344,7 @@ $('logBtn').onclick=()=>{document.body.classList.remove('open');showHistory()}
 $('syncBtn').onclick=()=>{document.body.classList.remove('open');$('notice').textContent=$('syncLabel').textContent;$('syncDlg').showModal()}
 
 document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>$(btn.dataset.close).close())
-function note(s){$('mobileSync').hidden=false;$('mobileSync').textContent=s;$('syncLabel').classList.toggle('online',s.includes('15 detik'));$('notice').textContent=$('syncLabel').textContent=s}
+function note(s){$('shareSync').hidden=!sid||!lastSync;$('mobileSync').hidden=false;$('mobileSync').textContent=s;$('syncLabel').classList.toggle('online',s.includes('15 detik'));$('notice').textContent=$('syncLabel').textContent=s}
 const sourceKey='lofo-pim-read-url'
 function detach(forget=false){
 if(forget)localStorage.removeItem(sourceKey)
@@ -353,7 +355,7 @@ $('events').textContent='';$('sheetUrl').value='';$('form').reset();$('drivePhot
 note('Belum terhubung')
 }
 $('disconnect').onclick=()=>{detach(true);$('syncDlg').close()}
-$('mobileSync').onclick=()=>$('syncBtn').click()
+$('mobileSync').onclick=()=>{if(!matchMedia('(max-width:990px)').matches)$('syncBtn').click()}
 function parseCSV(s){
 if(!s||/^\s*</.test(s))throw Error('Google tidak menyediakan CSV publik. Periksa izin baca link.')
 let rows=[],row=[],v='',q=false
@@ -389,12 +391,14 @@ if(id!==session||$('dlg').open||busy)return
 let changed=initial||JSON.stringify(remote)!==JSON.stringify(items)
 
 if(changed)remote=items
+try{saveArchiveRows(items,'Google Sheets · salinan perangkat')}catch{}
 if(initial){
  const url='https://docs.google.com/spreadsheets/d/'+sid+'/edit#gid='+gid
  try{localStorage.setItem(sourceKey,url)}catch{sessionStorage.setItem('temu-read-url',url)}
  $('cloudOpt').disabled=false;$('cloudOpt').hidden=false
  if($('mode').value!=='real'||$('syncDlg').open){
   const keepMap=document.body.classList.contains('mapping')
+   const activeArchive=document.body.classList.contains('archiving')
   const wasHome=!$('dashboard').hidden
   $('mode').value='cloud'
   if(wasHome||$('syncDlg').open)load()
@@ -406,6 +410,7 @@ if(initial){
    go(active);render()
   }
   if(keepMap)go('tenantNav')
+   else if(activeArchive)go('archiveNav')
  }
  $('syncDlg').close()
 }
@@ -645,6 +650,18 @@ $('stats').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.t
 $('stats').onclick=e=>{let a=e.target.closest('article');if(!a)return;let i=+a.dataset.stat;$(['list','stored','returned','list'][i]).click();if(i===3&&(source||connected())){$('statusFilter').value='Perlu cek';render()}}
 $('tenantNav').onclick=()=>go('tenantNav')
 function go(id){
+const archiveOpen=id==='archiveNav';
+document.body.classList.toggle('archiving',archiveOpen);
+$('archiveView').hidden=!archiveOpen;
+$('archiveNav').classList.toggle('active',archiveOpen);
+if(archiveOpen){
+ document.body.classList.remove('mapping','open');
+ $('tenantNav').classList.remove('active');
+ $('dashboard').hidden=true;$('tableView').hidden=true;
+ for(let k of ['home','list','stored','returned'])$(k).classList.remove('active');
+ $('heading').textContent='Arsip Data';renderArchive();
+ window.scrollTo(0,0);return;
+}
 const mapOpen=id==='tenantNav'
 document.body.classList.toggle('mapping',mapOpen)
 $('tenantNav').classList.toggle('active',mapOpen)
@@ -682,6 +699,53 @@ $('theme').onclick=()=>{let d=!document.body.classList.contains('dark');theme(d)
 $('q').oninput=()=>{if(!$('dashboard').hidden)go('list');render()}
 $('categoryFilter').oninput=()=>{excluded=[];render()}
 
+const archiveKey='pim-monthly-archives-v1';
+const defaultMonth='2026-12',monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function archives(){try{return JSON.parse(localStorage.getItem(archiveKey)||'{}')||{}}catch{return {}}}
+function archiveFields(r){return [r.item||'',r.num||'',gateName(r.location),r.date||'',r.time||'',r.state||'',types[category(r)][0]]}
+function saveArchiveRows(items,origin){
+ const all=archives(), groups={};
+ for(const r of items){const m=r.date?.slice(0,7);if(!/^\d{4}-\d\d$/.test(m||''))continue;(groups[m]??=[]).push(archiveFields(r))}
+ for(const [m,rows] of Object.entries(groups)){
+  // Never replace an existing synchronized archive with the bundled public snapshot.
+  if(origin==='Salinan publik'&&all[m])continue;
+  all[m]={saved:nowWIB(),origin,rows:rows.sort((a,b)=>b[3].localeCompare(a[3])||b[4].localeCompare(a[4]))}
+ }
+ localStorage.setItem(archiveKey,JSON.stringify(all));
+ if(!$('archiveView').hidden)renderArchive();
+}
+function archiveData(){const all=archives();if(!all[defaultMonth])all[defaultMonth]={saved:'20 Desember 2026',origin:'Salinan publik',rows:records.filter(r=>r.date.startsWith(defaultMonth)).map(archiveFields).sort((a,b)=>b[3].localeCompare(a[3])||b[4].localeCompare(a[4]))};return all}
+const archiveCols=['Barang temuan','Nomor form','Pintu','Tanggal','Waktu','Status','Kategori'];
+function renderArchive(){
+ const all=archiveData(),year=$('archiveYear').value||defaultMonth.slice(0,4),month=$('archiveMonth').value||defaultMonth.slice(5),years=[...new Set([year,nowWIB().slice(0,4),...Object.keys(all).map(k=>k.slice(0,4))])].sort().reverse();
+ $('archiveYear').replaceChildren(...years.map(y=>new Option(y,y)));$('archiveYear').value=year;
+ $('archiveMonth').replaceChildren(...monthNames.map((name,i)=>new Option(name,String(i+1).padStart(2,'0'))));$('archiveMonth').value=month;
+ const rec=all[year+'-'+month];
+ $('archiveInfo').textContent=rec?rec.rows.length+' barang · '+rec.origin+' · '+rec.saved:'Belum ada arsip untuk bulan ini.';
+ $('archiveRows').replaceChildren();
+ if(rec)for(const r of rec.rows){let tr=document.createElement('tr');for(const v of r){let td=document.createElement('td');td.textContent=v||'—';tr.append(td)}$('archiveRows').append(tr)}
+ if(!rec){let tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='Belum ada data';tr.append(td);$('archiveRows').append(tr)}
+ $('archiveExport').disabled=!rec?.rows.length;
+}
+$('archiveYear').onchange=$('archiveMonth').onchange=renderArchive;
+$('archiveSave').onclick=()=>{try{saveArchiveRows(connected()?remote:source?records:getLocal(),connected()?'Google Sheets · salinan perangkat':source?'Salinan publik':'Data saya · salinan perangkat');alertUser('Cadangan per bulan tersimpan di perangkat ini.');renderArchive()}catch{alertUser('Cadangan gagal disimpan. Ekspor data untuk menyimpan salinan.')}};
+$('archiveExport').onclick=()=>{const m=$('archiveYear').value+'-'+$('archiveMonth').value,rec=archiveData()[m];if(rec)excel([archiveCols,...rec.rows],'Arsip-PIM-'+m)};
+$('archiveNav').onclick=()=>go('archiveNav');
+$('tenantFrame').addEventListener('load',()=>{
+ const doc=$('tenantFrame').contentDocument;
+ if(!doc?.getElementById('layers'))return;
+ const script=doc.createElement('script');script.src=new URL('tenant-tools-v3.js',location.href).href;doc.head.append(script);
+});
+$('shareSync').onclick=async()=>{
+ if(!sid||!lastSync)return alertUser('Hubungkan Google Sheets dahulu dari desktop.');
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sid));
+ const fingerprint=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+ if(fingerprint!=='03e55a4494af84c1806b8280a8be3c8586f2953b7d8aa6c81f231cc97704d8cc')return alertUser('Sumber ini belum dapat dibagikan melalui tautan otomatis.');
+ const u=new URL(location.href);u.hash='sheet='+encodeURIComponent(sid);
+ try{if(navigator.share){await navigator.share({title:'PIM Dashboard',url:u.href});return}
+ await navigator.clipboard.writeText(u.href);alertUser('Tautan koneksi disalin. Kirim ke HP secara privat.')}
+ catch(e){if(e.name!=='AbortError')prompt('Salin tautan privat ini dan buka di HP:',u.href)}
+};
 $('mode').value='sheet';load()
 async function restoreConnection(){
  let savedURL=sessionStorage.getItem('temu-read-url')||localStorage.getItem(sourceKey)
@@ -694,6 +758,7 @@ async function restoreConnection(){
   if(fingerprint==='03e55a4494af84c1806b8280a8be3c8586f2953b7d8aa6c81f231cc97704d8cc')savedURL='https://docs.google.com/spreadsheets/d/'+entry+'/edit#gid=639394236'
  }
  if(savedURL){$('sheetUrl').value=savedURL;await start()}
+ else if(matchMedia('(max-width:990px)').matches){$('hint').textContent='Salinan publik. Buka tautan koneksi dari desktop untuk sinkronisasi otomatis.';note('Salinan publik · belum terhubung')}
 }
 restoreConnection().catch(()=>note('Hubungkan kembali.'))
 </script></html>
