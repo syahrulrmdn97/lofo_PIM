@@ -18,6 +18,8 @@
   applyCorrections();
   const css=document.createElement('style');
   css.textContent=`
+  #areas button,#level button{transition:background-color .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+  #areas button:active,#level button:active{transform:scale(.97)}
   #list .row i.tenantDefault {background:#fff;padding:10px}
   #list .row i.tenantDefault img{position:static;max-width:36px;max-height:36px;object-fit:contain;padding:0}
   #tenantVerifyBar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 0}
@@ -64,11 +66,24 @@
     filter.textContent='Belum terverifikasi ('+R.filter(r=>!verified(r)).length+')';
   };
   const originalDraw=draw;
+  let lastMapKey=null,mapAnimation=null;
   draw=function(){
+    flat=false;
+    const mapKey=area+'|'+String(floor), changed=lastMapKey!==null&&lastMapKey!==mapKey;
+    if(mapAnimation){mapAnimation.cancel();mapAnimation=null}
+    lastMapKey=mapKey;
     if(verifying&&verifying!==selected)verifying=null;
     originalDraw();
+    const toggle=$('level').firstElementChild;
+    if(toggle&&['Denah asli','Isometrik'].includes(toggle.textContent.trim()))toggle.remove();
+    const transition=()=>{if(changed&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof $('layers').animate==='function'){
+      mapAnimation=$('layers').animate(
+        [{opacity:0,transform:'translateY(13px) scale(.985)'},{opacity:1,transform:'translateY(0) scale(1)'}],
+        {duration:430,easing:'cubic-bezier(.16,1,.3,1)',fill:'none'}
+      );
+    }};
     $('map').classList.toggle('verifying',!!verifying);
-    if(!selected)return;
+    if(!selected){transition();return}
     const existing=verified(selected);
     const D=$('detail');
     const control=btn(D,verifying?'Batal verifikasi':existing?'Koreksi posisi':'Verifikasi lokasi',()=>{
@@ -86,6 +101,7 @@
         pin.style.top=(pos.y-box.y)+'px';
       }
     }
+    transition();
   };
   $('map').addEventListener('click',e=>{
     if(!verifying)return;
