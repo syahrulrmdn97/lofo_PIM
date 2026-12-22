@@ -734,7 +734,7 @@ $('archiveNav').onclick=()=>go('archiveNav');
 $('tenantFrame').addEventListener('load',()=>{
  const doc=$('tenantFrame').contentDocument;
  if(!doc?.getElementById('layers'))return;
- const script=doc.createElement('script');script.src=new URL('tenant-tools-v3.js?v=20261223',location.href).href;doc.head.append(script);
+ const script=doc.createElement('script');script.src=new URL('tenant-tools-v3.js?v=20261223-entrances',location.href).href;doc.head.append(script);
 });
 $('mode').value='sheet';load()
 async function restoreConnection(){
