@@ -155,7 +155,7 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
  .dayBar .skipSmall{display:none}
 }
 #archiveView .filters label{max-width:200px;margin:0}#archiveView .filters{align-items:end}#archiveView .scroll{margin-top:14px;max-height:60dvh}#archiveView h2{font-size:20px}#archiveInfo{margin-top:8px}body.archiving header .search,body.archiving #add,body.archiving #hint,body.archiving #local,body.archiving #mobileSync{display:none!important}
-@media(max-width:990px){#syncBtn,#sheetUrl,#readOnly,#disconnect{display:none}#syncDlg label{display:none}#mobileSync{cursor:default}#shareSync{font-size:13px}}
+@media(max-width:990px){#syncBtn,#sheetUrl,#readOnly,#disconnect{display:none}#syncDlg label{display:none}#mobileSync{cursor:default}}
 </style>
 <aside id=side><div class=brand><img src="pim.webp" alt="Pondok Indah" width="60" height="52"><div>PIM<span>Lost &amp; Found</span></div></div>
 <button id=home class=active><i data-i=home></i>Dashboard</button>
@@ -164,7 +164,7 @@ main{width:95%;max-width:1520px;padding:16px 0}#hint{font-size:13px;margin-botto
 <button id=returned><i data-i=check></i>Diklaim</button>
 <button id=archiveNav><i data-i=clock></i>Arsip Data</button><button id=tenantNav><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>Peta Tenant</button><hr><select id=mode aria-label="Ruang data"><option value=sheet>Salinan Des 2026</option><option id=cloudOpt value=cloud hidden disabled>Google Sheets</option><option value=real>Data saya</option></select>
 <button id=logBtn><i data-i=clock></i>Riwayat</button>
-<button id=syncBtn><i data-i=reset></i>Sinkronisasi</button><button id=shareSync hidden><i data-i=down></i>Bagikan koneksi ke HP</button>
+<button id=syncBtn><i data-i=reset></i>Sinkronisasi</button>
 <div id=syncLabel role=status>Belum terhubung</div>
 <button id=exporter><i data-i=down></i>Ekspor Excel</button>
 <div class=grow></div><small>TAMPILAN</small><button id=theme><i data-i=moon></i>Mode gelap</button></aside>
@@ -344,7 +344,7 @@ $('logBtn').onclick=()=>{document.body.classList.remove('open');showHistory()}
 $('syncBtn').onclick=()=>{document.body.classList.remove('open');$('notice').textContent=$('syncLabel').textContent;$('syncDlg').showModal()}
 
 document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>$(btn.dataset.close).close())
-function note(s){$('shareSync').hidden=!sid||!lastSync;$('mobileSync').hidden=false;$('mobileSync').textContent=s;$('syncLabel').classList.toggle('online',s.includes('15 detik'));$('notice').textContent=$('syncLabel').textContent=s}
+function note(s){$('mobileSync').hidden=false;$('mobileSync').textContent=s;$('syncLabel').classList.toggle('online',s.includes('15 detik'));$('notice').textContent=$('syncLabel').textContent=s}
 const sourceKey='lofo-pim-read-url'
 function detach(forget=false){
 if(forget)localStorage.removeItem(sourceKey)
@@ -734,18 +734,8 @@ $('archiveNav').onclick=()=>go('archiveNav');
 $('tenantFrame').addEventListener('load',()=>{
  const doc=$('tenantFrame').contentDocument;
  if(!doc?.getElementById('layers'))return;
- const script=doc.createElement('script');script.src=new URL('tenant-tools-v3.js',location.href).href;doc.head.append(script);
+ const script=doc.createElement('script');script.src=new URL('tenant-tools-v3.js?v=20261223',location.href).href;doc.head.append(script);
 });
-$('shareSync').onclick=async()=>{
- if(!sid||!lastSync)return alertUser('Hubungkan Google Sheets dahulu dari desktop.');
- const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sid));
- const fingerprint=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
- if(fingerprint!=='03e55a4494af84c1806b8280a8be3c8586f2953b7d8aa6c81f231cc97704d8cc')return alertUser('Sumber ini belum dapat dibagikan melalui tautan otomatis.');
- const u=new URL(location.href);u.hash='sheet='+encodeURIComponent(sid);
- try{if(navigator.share){await navigator.share({title:'PIM Dashboard',url:u.href});return}
- await navigator.clipboard.writeText(u.href);alertUser('Tautan koneksi disalin. Kirim ke HP secara privat.')}
- catch(e){if(e.name!=='AbortError')prompt('Salin tautan privat ini dan buka di HP:',u.href)}
-};
 $('mode').value='sheet';load()
 async function restoreConnection(){
  let savedURL=sessionStorage.getItem('temu-read-url')||localStorage.getItem(sourceKey)
@@ -758,7 +748,7 @@ async function restoreConnection(){
   if(fingerprint==='03e55a4494af84c1806b8280a8be3c8586f2953b7d8aa6c81f231cc97704d8cc')savedURL='https://docs.google.com/spreadsheets/d/'+entry+'/edit#gid=639394236'
  }
  if(savedURL){$('sheetUrl').value=savedURL;await start()}
- else if(matchMedia('(max-width:990px)').matches){$('hint').textContent='Salinan publik. Buka tautan koneksi dari desktop untuk sinkronisasi otomatis.';note('Salinan publik · belum terhubung')}
+ else if(matchMedia('(max-width:990px)').matches){$('hint').textContent='Salinan publik · gunakan tautan akses tersinkron untuk memuat data terkini.';note('Salinan publik · belum terhubung')}
 }
 restoreConnection().catch(()=>note('Hubungkan kembali.'))
 </script></html>
